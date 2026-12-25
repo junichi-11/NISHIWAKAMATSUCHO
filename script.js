@@ -71,3 +71,20 @@ const chapters=$$('.nav a').map(a=>({a,section:$(a.getAttribute('href'))})).filt
 let ticking=false;
 const updateChapters=()=>{ticking=false;const y=window.scrollY,limit=document.documentElement.scrollHeight-innerHeight;$('#reading-fill').style.width=(limit>0?Math.min(100,y/limit*100):0)+'%';const marker=window.innerHeight*.35;let active=null;for(const chapter of chapters){if(chapter.section.getBoundingClientRect().top<=marker)active=chapter;}chapters.forEach(c=>{const yes=c===active;c.a.classList.toggle('active',yes);if(yes)c.a.setAttribute('aria-current','location');else c.a.removeAttribute('aria-current');});};
 window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(updateChapters)}},{passive:true});window.addEventListener('resize',updateChapters);updateChapters();
+
+// Epilogue: each panel enters once, with independent mobile timing.
+// If the observer or motion preference disables animation, all content stays visible.
+const epilogue=$('.epilogue');
+if(epilogue && !reduceMotion && 'IntersectionObserver' in window){
+ const finalPhoto=$('.epilogue-photo',epilogue),finalCopy=$('.epilogue-copy',epilogue);
+ epilogue.classList.add('epilogue-motion');
+ const endingObserver=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   entry.target.classList.add('is-entered');
+   endingObserver.unobserve(entry.target);
+  }
+ },{threshold:.16,rootMargin:'0px 0px -12px 0px'});
+ endingObserver.observe(finalPhoto);
+ endingObserver.observe(finalCopy);
+}

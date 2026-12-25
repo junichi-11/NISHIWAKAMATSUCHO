@@ -62,3 +62,41 @@ body{background:#fcfcfb}.section{padding:108px 0}.section-kicker,.eyebrow{color:
 .bath-image{margin-top:auto}
 .bath-image .plan-frame{aspect-ratio:262/213;background:#f7f7f6}
 .bath-image img{position:static;width:100%;height:100%;max-width:100%;object-fit:contain}
+
+/* Epilogue: a slow, full-frame dissolve and quiet typographic cadence. */
+.epilogue{grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);background:#17202d}
+.epilogue-photo{align-self:center;overflow:hidden;aspect-ratio:4/3;background:#17202d}
+.epilogue-photo img{width:100%;height:100%;aspect-ratio:4/3;object-fit:contain;transform-origin:50% 56%}
+.epilogue-copy{background:linear-gradient(148deg,#17202d 0%,#252a34 100%);padding:42px clamp(18px,3vw,50px);min-height:0;overflow:hidden}
+.epilogue-copy h2{font-size:clamp(1.9rem,3.1vw,4.1rem);letter-spacing:.045em;white-space:nowrap}
+.epilogue-copy h2::after{content:"";display:block;width:37px;height:1px;background:#bb977c;margin:19px auto 0;transform-origin:center}
+.epilogue-copy p{margin-top:19px;font-size:clamp(.94rem,1.22vw,1.15rem);letter-spacing:.06em}
+.epilogue-copy>span{margin-top:30px;letter-spacing:.08em}
+.epilogue-motion .epilogue-photo img{opacity:.12;filter:blur(6px);transform:scale(1.032);transition:opacity 1.95s cubic-bezier(.22,.66,.26,1),filter 1.7s cubic-bezier(.22,.66,.26,1),transform 3.1s cubic-bezier(.16,1,.3,1)}
+.epilogue-motion .epilogue-photo.is-entered img{opacity:1;filter:blur(0);transform:scale(1)}
+.epilogue-motion .epilogue-copy>*{opacity:0;transform:translateY(10px);transition:opacity 1.25s cubic-bezier(.22,.66,.26,1),transform 1.35s cubic-bezier(.16,1,.3,1)}
+.epilogue-motion .epilogue-copy h2::after{opacity:0;transform:scaleX(.08);transition:opacity .85s ease .83s,transform 1.2s cubic-bezier(.16,1,.3,1) .83s}
+.epilogue-motion .epilogue-copy.is-entered>*{opacity:1;transform:none}
+.epilogue-motion .epilogue-copy.is-entered .epilogue-mark{opacity:.9;transition-delay:.32s}
+.epilogue-motion .epilogue-copy.is-entered h2{transition-delay:.57s}
+.epilogue-motion .epilogue-copy.is-entered h2::after{opacity:1;transform:scaleX(1)}
+.epilogue-motion .epilogue-copy.is-entered p{transition-delay:.92s}
+.epilogue-motion .epilogue-copy.is-entered>span{transition-delay:1.17s}
+@media(max-width:760px){
+ .epilogue{grid-template-columns:1fr}
+ .epilogue-photo{width:100%;aspect-ratio:4/3}
+ .epilogue-photo img{height:100%;aspect-ratio:4/3}
+ .epilogue-copy{padding:36px 20px 44px}
+ .epilogue-copy h2{font-size:clamp(2rem,8vw,2.85rem)}
+ .epilogue-copy h2::after{margin-top:15px}
+ .epilogue-copy p{margin-top:15px}
+ .epilogue-copy>span{margin-top:24px}
+ .epilogue-motion .epilogue-copy.is-entered .epilogue-mark{transition-delay:.08s}
+ .epilogue-motion .epilogue-copy.is-entered h2{transition-delay:.28s}
+ .epilogue-motion .epilogue-copy h2::after{transition-delay:.46s}
+ .epilogue-motion .epilogue-copy.is-entered p{transition-delay:.61s}
+ .epilogue-motion .epilogue-copy.is-entered>span{transition-delay:.83s}
+}
+@media(prefers-reduced-motion:reduce){
+ .epilogue-motion .epilogue-photo img,.epilogue-motion .epilogue-copy>*,.epilogue-motion .epilogue-copy h2::after{opacity:1;filter:none;transform:none;transition:none!important}
+}
